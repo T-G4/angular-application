@@ -1,0 +1,30 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ product.name }}</h2>
+      <button (click)="onClose()" class="close-btn">✕</button>
+    </div>
+
+    <div class="product-image-large">{{ product.image }}</div>
+
+    <div class="product-rating">
+      <span class="star">⭐</span>
+      <span class="rating-value">{{ product.rating }}</span>
+      <span class="reviews">({{ product.reviews }} reviews)</span>
+    </div>
+
+    <p class="product-description">{{ product.description }}</p>
+    <p class="product-category">Category: {{ product.category }}</p>
+
+    <div class="product-actions">
+      <span class="product-price">${{ product.price.toFixed(2) }}</span>
+      <button (click)="toggleWishlist()" class="wishlist-btn" [class.active]="isInWishlist()">
+        <span>{{ isInWishlist() ? '❤️ In Wishlist' : '🤍 Add to Wishlist' }}</span>
+      </button>
+    </div>
+
+    <button (click)="addToCart()" class="add-to-cart-btn">
+      Add to Cart
+    </button>
+  </div>
+</div>

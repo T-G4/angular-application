@@ -1,0 +1,97 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="checkout-modal" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>Checkout</h2>
+      <button (click)="onClose()" class="close-btn">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="checkout-form">
+        <div class="form-row">
+          <input
+            type="text"
+            [(ngModel)]="checkoutData.firstName"
+            placeholder="First Name *"
+            class="form-input"
+            required
+          />
+          <input
+            type="text"
+            [(ngModel)]="checkoutData.lastName"
+            placeholder="Last Name"
+            class="form-input"
+          />
+        </div>
+
+        <input
+          type="email"
+          [(ngModel)]="checkoutData.email"
+          placeholder="Email *"
+          class="form-input full-width"
+          required
+        />
+
+        <input
+          placeholder="Phone *"
+          [(ngModel)]="checkoutData.phone"
+          class="form-input full-width"
+          required
+        />
+
+        <textarea
+        [(ngModel)]="checkoutData.address"
+          placeholder="Delivery Address *"
+          rows="3"
+          class="form-input full-width"
+          required
+        ></textarea>
+
+        <input
+          type="date"
+          [(ngModel)]="checkoutData.deliveryDate"
+          class="form-input full-width"
+        />
+
+        <textarea
+        [(ngModel)]="checkoutData.instructions"
+          placeholder="Special Instructions (optional)"
+          rows="2"
+          class="form-input full-width"
+        ></textarea>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          
+          <div *ngFor="let item of cartItems" class="summary-item">
+            <span>{{ item.name }} x {{ item.quantity }}</span>
+            <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+          </div>
+
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span>${{ subtotal.toFixed(2) }}</span>
+            </div>
+
+            <div *ngIf="discountAmount > 0" class="summary-row discount">
+              <span>Discount:</span>
+              <span>-${{ discountAmount.toFixed(2) }}</span>
+            </div>
+
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span class="total-amount">${{ total.toFixed(2) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button (click)="onSubmit()" class="submit-btn">
+          Place Order - ${{ total.toFixed(2) }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

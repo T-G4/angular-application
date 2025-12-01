@@ -1,0 +1,31 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <span class="gift-icon">🎁</span>
+      <h1>Gift Shop</h1>
+    </div>
+    
+    <div class="search-bar">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+        placeholder="Search gifts..."
+        class="search-input"
+      />
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="header-actions">
+      <button (click)="onCartClick()" class="icon-button">
+        <span class="cart-icon">🛒</span>
+        <span *ngIf="cartCount > 0" class="badge">{{ cartCount }}</span>
+      </button>
+      
+      <button class="icon-button">
+        <span class="heart-icon">❤️</span>
+        <span *ngIf="wishlistCount > 0" class="badge badge-wishlist">{{ wishlistCount }}</span>
+      </button>
+    </div>
+  </div>
+</header>

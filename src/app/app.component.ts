@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { ProductListComponent } from './components/product-list/product-list.component';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,30 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'my-first-app';
+  @ViewChild(ProductListComponent) productList!: ProductListComponent;
+  
+  showCart: boolean = false;
+  showCheckout: boolean = false;
+
+  onSearchChange(query: string): void {
+    if (this.productList) {
+      this.productList.onSearchChange(query);
+    }
+  }
+
+  onCartClick(): void {
+    this.showCart = true;
+  }
+
+  closeCart(): void {
+    this.showCart = false;
+  }
+
+  openCheckout(): void {
+    this.showCheckout = true;
+  }
+
+  closeCheckout(): void {
+    this.showCheckout = false;
+  }
 }

@@ -1,0 +1,77 @@
+<div class="cart-overlay" (click)="onClose()">
+  <div class="cart-sidebar" (click)="$event.stopPropagation()">
+    
+    <!-- Header -->
+    <div class="cart-header">
+      <h2>Shopping Cart ({{ cartCount }})</h2>
+      <button (click)="onClose()" class="close-btn">✕</button>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="cart-items">
+      <div *ngIf="cartItems.length === 0" class="empty-cart">
+        <span class="cart-icon">🛒</span>
+        <p>Your cart is empty</p>
+      </div>
+
+      <div *ngFor="let item of cartItems" class="cart-item">
+        <div class="item-image">{{ item.image }}</div>
+        
+        <div class="item-details">
+          <h3>{{ item.name }}</h3>
+          <p class="item-price">${{ item.price.toFixed(2) }}</p>
+          
+          <div class="quantity-controls">
+            <button (click)="updateQuantity(item.id, -1)" class="qty-btn">−</button>
+            <span class="quantity">{{ item.quantity }}</span>
+            <button (click)="updateQuantity(item.id, 1)" class="qty-btn">+</button>
+          </div>
+        </div>
+
+        <div class="item-actions">
+          <button (click)="removeItem(item.id)" class="remove-btn">✕</button>
+          <span class="item-total">${{ (item.price * item.quantity).toFixed(2) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Footer -->
+    <div *ngIf="cartItems.length > 0" class="cart-footer">
+      
+      <!-- Discount Code -->
+      <div class="discount-section">
+        <input
+          type="text"
+          [(ngModel)]="discountCode"
+          placeholder="Discount code"
+          class="discount-input"
+        />
+        <button (click)="applyDiscount()" class="apply-btn">Apply</button>
+      </div>
+
+      <!-- Totals -->
+      <div class="totals">
+        <div class="total-row">
+          <span>Subtotal:</span>
+          <span>${{ subtotal.toFixed(2) }}</span>
+        </div>
+        
+        <div *ngIf="discountPercentage > 0" class="total-row discount">
+          <span>Discount ({{ discountPercentage }}%):</span>
+          <span>-${{ discountAmount.toFixed(2) }}</span>
+        </div>
+
+        <div class="total-row final">
+          <span>Total:</span>
+          <span class="total-amount">${{ total.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <!-- Checkout Button -->
+      <button (click)="onCheckout()" class="checkout-btn">
+        Proceed to Checkout
+      </button>
+    </div>
+
+  </div>
+</div>

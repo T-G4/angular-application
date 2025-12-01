@@ -1,0 +1,28 @@
+<div class="product-card">
+  <div class="product-image-container">
+    <div class="product-image">{{ product.image }}</div>
+    <button (click)="toggleWishlist()" class="wishlist-btn" [class.active]="isInWishlist()">
+      ❤️
+    </button>
+  </div>
+  
+  <div class="product-info">
+    <div class="product-rating">
+      <span class="star">⭐</span>
+      <span class="rating-value">{{ product.rating }}</span>
+      <span class="reviews">({{ product.reviews }} reviews)</span>
+    </div>
+    
+    <h3 class="product-name">{{ product.name }}</h3>
+    <p class="product-description">{{ product.description }}</p>
+    
+    <div class="product-footer">
+      <span class="product-price">${{ product.price.toFixed(2) }}</span>
+      <button (click)="onViewDetails()" class="view-details-btn">View Details</button>
+    </div>
+    
+    <button (click)="addToCart()" class="add-to-cart-btn">
+      Add to Cart
+    </button>
+  </div>
+</div>

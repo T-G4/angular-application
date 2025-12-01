@@ -1,0 +1,39 @@
+<!-- Filters Bar -->
+<div class="filters-bar">
+  <div class="filters-container">
+    <div class="categories">
+      <button
+        *ngFor="let category of categories"
+        (click)="onCategoryChange(category)"
+        [class.active]="selectedCategory === category"
+        class="category-btn"
+      >
+        {{ category }}
+      </button>
+    </div>
+
+    <select (change)="onSortChange($event)" [value]="sortBy" class="sort-select">
+      <option value="featured">Featured</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+    </select>
+  </div>
+</div>
+
+<!-- Products Grid -->
+<main class="products-container">
+  <div class="products-grid">
+    <app-product-card
+      *ngFor="let product of filteredProducts"
+      [product]="product"
+      (viewDetails)="onViewDetails($event)"
+    ></app-product-card>
+  </div>
+</main>
+
+<!-- Product Details Modal -->
+<app-product-details
+  *ngIf="selectedProduct"
+  (close)="closeDetails()"
+></app-product-details>
